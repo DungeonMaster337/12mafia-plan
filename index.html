@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 стульев — карта нового сайта и план SEO-перехода</title>
+<style>
+  :root{
+    --bg:#0d0c10;
+    --bg-2:#141319;
+    --bg-3:#1b1a22;
+    --line:#2a2833;
+    --ink:#f1ebdd;
+    --ink-soft:#b3ad9f;
+    --ink-mute:#7d786e;
+    --gold:#e6ac4b;
+    --gold-soft:#c79a4a;
+    --red:#cf4433;
+    --green:#77b06a;
+    --maxw:920px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas","Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .page{
+    background:
+      radial-gradient(120% 60% at 50% -8%, rgba(230,172,75,.16), rgba(230,172,75,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 18px
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.04;letter-spacing:-.01em;
+    text-wrap:balance;margin:0 0 20px
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:600;font-size:clamp(24px,3.6vw,34px);
+    line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 8px
+  }
+  h3{font-family:var(--sans);font-weight:650;font-size:18px;margin:0 0 4px;letter-spacing:-.005em}
+  .lead{font-size:clamp(18px,2.3vw,21px);color:var(--ink-soft);max-width:60ch;margin:0}
+  p{max-width:66ch;margin:0}
+  .stack{display:flex;flex-direction:column;gap:20px}
+  .stack-sm{display:flex;flex-direction:column;gap:10px}
+  .sec-label{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-mute);margin:0 0 26px;display:flex;align-items:center;gap:12px
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* hero */
+  .hero{padding-top:78px;padding-bottom:64px}
+  .hero .thesis{
+    font-family:var(--serif);font-style:italic;color:var(--gold-soft);
+    font-size:clamp(18px,2.4vw,22px);margin:26px 0 0;max-width:52ch;line-height:1.4
+  }
+  .hero .meta{
+    font-family:var(--mono);font-size:12.5px;color:var(--ink-mute);
+    margin-top:30px;letter-spacing:.04em
+  }
+  .hero .meta b{color:var(--ink-soft);font-weight:500}
+
+  /* stat tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tile{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:12px;
+    padding:22px 20px
+  }
+  .tile .n{font-family:var(--serif);font-size:38px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .tile .k{font-size:14px;color:var(--ink-soft);margin-top:10px;line-height:1.4}
+
+  /* client quote */
+  .quote{
+    background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:0 12px 12px 0;padding:24px 26px
+  }
+  .quote p{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);max-width:60ch}
+  .quote .who{font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-mute);margin-top:14px}
+
+  /* answer table */
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-mute);font-weight:500;background:var(--bg-2)}
+  tr:last-child td{border-bottom:0}
+  td.risk{color:var(--ink-soft)}
+  td.fix{color:var(--ink)}
+  td.fix b{color:var(--green);font-weight:600}
+  .mono{font-family:var(--mono);font-size:13.5px}
+  .u-old{color:var(--red)}
+  .u-new{color:var(--green)}
+  .arrow{color:var(--ink-mute);padding:0 6px}
+
+  /* site map pages */
+  .pages{display:flex;flex-direction:column;gap:12px}
+  .pg{
+    display:grid;grid-template-columns:34px 1fr;gap:16px;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:18px 20px
+  }
+  .pg.key{border-color:var(--gold-soft);background:linear-gradient(180deg,rgba(230,172,75,.06),var(--bg-2))}
+  .pg .idx{font-family:var(--mono);font-size:13px;color:var(--ink-mute);padding-top:2px;font-variant-numeric:tabular-nums}
+  .pg .body{display:flex;flex-direction:column;gap:7px}
+  .pg .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+  .pg .url{font-family:var(--mono);font-size:12.5px;color:var(--gold-soft)}
+  .pg .role{font-size:14.5px;color:var(--ink-soft);max-width:70ch}
+  .pg .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .pg .kw span{
+    font-size:12px;color:var(--ink-soft);background:var(--bg-3);border:1px solid var(--line);
+    border-radius:999px;padding:3px 10px
+  }
+  .badge{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 8px;border-radius:5px
+  }
+  .badge.new{color:var(--green);border:1px solid rgba(119,176,106,.4)}
+  .badge.keep{color:var(--gold);border:1px solid rgba(230,172,75,.4)}
+
+  /* phases */
+  .phases{display:flex;flex-direction:column;gap:0}
+  .ph{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  .ph:first-child{border-top:0;padding-top:4px}
+  .ph .num{
+    font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1;
+    width:44px;text-align:right;font-variant-numeric:tabular-nums
+  }
+  .ph .risk-tag{font-family:var(--mono);font-size:11.5px;color:var(--green);letter-spacing:.06em;margin-top:6px}
+
+  /* hero-spec cards */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .card ul{margin:10px 0 0;padding-left:18px;color:var(--ink-soft);font-size:15px}
+  .card li{margin:6px 0}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btns span{
+    font-size:14px;padding:9px 16px;border-radius:8px;font-weight:600
+  }
+  .btns span:nth-child(1){background:var(--gold);color:#20180a}
+  .btns span:nth-child(2){background:transparent;border:1px solid var(--gold-soft);color:var(--gold)}
+  .btns span:nth-child(3){background:transparent;border:1px solid var(--line);color:var(--ink-soft)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 52px;color:var(--ink-mute);
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.03em}
+  footer b{color:var(--ink-soft);font-weight:500}
+
+  strong{color:var(--ink);font-weight:650}
+  em.g{color:var(--gold-soft);font-style:normal}
+
+  @media (max-width:640px){
+    .tiles{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .pg{grid-template-columns:1fr;gap:10px}
+    .pg .idx{display:none}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .pg{transition:border-color .2s ease}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="wrap hero">
+    <p class="eyebrow">12 стульев · Мафия с падающими стульями · Санкт-Петербург</p>
+    <h1>Из лендинга — в полноценный сайт, который растёт в поиске</h1>
+    <p class="lead">Карта нового многостраничного сайта и план перехода без потери текущего SEO-трафика.</p>
+    <p class="thesis">«Мы не заменяем ваш сайт — мы его достраиваем. Текущие 30-50 визитов это пол, а не потолок.»</p>
+    <p class="meta">Подготовлено на основе анализа живого сайта <b>12mafia.ru</b> · платформа Tilda · 5 страниц</p>
+  </header>
+
+  <section class="wrap">
+    <p class="sec-label">Что есть сейчас</p>
+    <div class="stack">
+      <p>Сегодня 12mafia.ru — это, по сути, лендинг на Tilda: главная плюс страницы <span class="mono">/1</span>, <span class="mono">/2</span>, <span class="mono">/3</span> и <span class="mono">/faq</span>. Адреса несемантичные, а весь трафик держится на пяти страницах. Формат сильный, а витрина для поиска — узкая.</p>
+      <div class="tiles">
+        <div class="tile"><div class="n">5</div><div class="k">страниц индексируется сейчас</div></div>
+        <div class="tile"><div class="n">30–50</div><div class="k">визитов в день из поиска без рекламы</div></div>
+        <div class="tile"><div class="n">0</div><div class="k">страниц под 10+ ключевых направлений</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label">Ваш вопрос — прямой ответ</p>
+    <div class="stack">
+      <div class="quote">
+        <p>«Сайт уже индексируется в Google и Яндексе, и достаточно хорошо — идёт 30-40-50 посещений без рекламы по SEO. Не сильно ли ударит, если я поменяю сайт?»</p>
+        <div class="who">Вопрос владельца</div>
+      </div>
+      <p>Честно: позиции проседают <strong>только при неправильной переделке</strong>. Причин ровно три — и все три закрываются заранее. Мы <em class="g">достраиваем</em> сайт, а не заменяем: старые страницы работают дальше, сверху появляются новые под запросы, по которым вас пока не находят.</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Что убивает SEO при редизайне</th><th>Как закрываем</th></tr></thead>
+          <tbody>
+            <tr><td class="risk">Меняют адреса страниц без переадресации → старые URL отдают 404</td><td class="fix"><b>301-редиректы:</b> каждый старый адрес ведёт на новый, вес переходит</td></tr>
+            <tr><td class="risk">Выкидывают тексты, которые сейчас ранжируются</td><td class="fix"><b>Сохраняем и усиливаем</b> рабочий контент, не переписываем с нуля</td></tr>
+            <tr><td class="risk">Меняют домен</td><td class="fix"><b>Домен 12mafia.ru остаётся</b> — возраст и доверие сохранены</td></tr>
+            <tr><td class="risk">Закрыли сайт от индексации на время работ и забыли открыть</td><td class="fix"><b>Боевой сайт</b> ни секунды не висит в noindex</td></tr>
+            <tr><td class="risk">Теряют title / description, которые приводят людей</td><td class="fix"><b>Снимаем заранее</b> из Вебмастера и переносим</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--ink-soft)"><em class="g">Честное предупреждение:</em> первые 2–4 недели после запуска поисковики переобходят сайт и позиции могут слегка «плавать» — это нормальная переиндексация, а не потеря. Держим на контроле.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label">Структура нового сайта · меню и SEO-назначение</p>
+    <div class="pages">
+
+      <div class="pg key">
+        <div class="idx">01</div>
+        <div class="body">
+          <div class="top"><h3>Мафия с падающими стульями</h3><span class="url">/mafia-padayushchie-stulya</span><span class="badge keep">опорная</span></div>
+          <div class="role">Главная страница про уникальный формат: чем отличается от обычной мафии, как проходит игра, безопасность падения стула, кому подходит. Фото и видео процесса.</div>
+          <div class="kw"><span>мафия с падающими стульями</span><span>мафия шоу спб</span><span>необычная мафия</span></div>
+        </div>
+      </div>
+
+      <div class="pg key">
+        <div class="idx">02</div>
+        <div class="body">
+          <div class="top"><h3>День рождения</h3><span class="url">/den-rozhdeniya</span><span class="badge new">новая</span></div>
+          <div class="role">SEO-страница со сценарием праздника: встреча гостей, игры, время на торт и фото, доставка еды, акция «именинник играет бесплатно».</div>
+          <div class="kw"><span>где отметить день рождения в спб</span><span>мафия на день рождения</span><span>необычный день рождения спб</span><span>день рождения для подростка</span></div>
+        </div>
+      </div>
+
+      <div class="pg"><div class="idx">03</div><div class="body">
+        <div class="top"><h3>Детская мафия</h3><span class="url">/detskaya-mafia</span><span class="badge new">новая</span></div>
+        <div class="role">Отдельный формат для детей: возраст, безопасность, длительность, чем отличается от взрослой.</div>
+        <div class="kw"><span>детская мафия спб</span><span>мафия для детей</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">04</div><div class="body">
+        <div class="top"><h3>Детский праздник</h3><span class="url">/detskiy-prazdnik</span><span class="badge new">новая</span></div>
+        <div class="role">Праздник под ключ для детской компании: сценарий, ведущий, форматы.</div>
+        <div class="kw"><span>детский праздник спб</span><span>где отметить детский праздник</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">05</div><div class="body">
+        <div class="top"><h3>Взрослая мафия</h3><span class="url">/vzroslaya-mafia</span><span class="badge keep">есть /2 → 301</span></div>
+        <div class="role">Существующая страница взрослого формата — переносим на семантичный адрес с редиректом, усиливаем текст.</div>
+        <div class="kw"><span>взрослая мафия спб</span><span>мафия для компании</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">06</div><div class="body">
+        <div class="top"><h3>Корпоративы и тимбилдинг</h3><span class="url">/korporativy-timbilding</span><span class="badge new">новая</span></div>
+        <div class="role">Для компаний: сплочение команды, форматы на отдел, закрытая игра, стоимость от 12 000 ₽.</div>
+        <div class="kw"><span>тимбилдинг спб</span><span>корпоратив необычный формат</span><span>игры для команды</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">07</div><div class="body">
+        <div class="top"><h3>Выездная мафия</h3><span class="url">/vyezdnaya-mafia</span><span class="badge new">новая</span></div>
+        <div class="role">Игра на вашей площадке: как выезжаем, что нужно, для каких поводов.</div>
+        <div class="kw"><span>выездная мафия спб</span><span>мафия с выездом</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">08</div><div class="body">
+        <div class="top"><h3>Правила игры</h3><span class="url">/pravila</span><span class="badge new">новая</span></div>
+        <div class="role">Механика игры и роли — информационная страница, ловит поисковый интерес «как играть».</div>
+        <div class="kw"><span>правила мафии</span><span>как играть в мафию</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">09</div><div class="body">
+        <div class="top"><h3>Цены</h3><span class="url">/ceny</span><span class="badge new">новая</span></div>
+        <div class="role">Прозрачные тарифы: будни 800 ₽, выходные 1200 ₽, закрытая от 12 000 ₽ + акции.</div>
+        <div class="kw"><span>мафия спб цена</span><span>сколько стоит мафия</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">10</div><div class="body">
+        <div class="top"><h3>Фото и видео</h3><span class="url">/foto-video</span><span class="badge new">новая</span></div>
+        <div class="role">Живая галерея игр — главный аргумент атмосферы. Работает и на доверие, и на поведенческие факторы.</div>
+        <div class="kw"><span>мафия шоу фото</span><span>мафия видео</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">11</div><div class="body">
+        <div class="top"><h3>Спецпредложения</h3><span class="url">/akcii</span><span class="badge new">новая</span></div>
+        <div class="role">Акции и сертификаты (в т.ч. подарочный на 15 000 ₽), «именинник бесплатно».</div>
+        <div class="kw"><span>подарочный сертификат мафия</span><span>акции</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">12</div><div class="body">
+        <div class="top"><h3>Отзывы</h3><span class="url">/otzyvy</span><span class="badge new">новая</span></div>
+        <div class="role">Реальные отзывы гостей — доверие + расширение семантики брендовыми запросами.</div>
+        <div class="kw"><span>12 стульев мафия отзывы</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">13</div><div class="body">
+        <div class="top"><h3>Частые вопросы</h3><span class="url">/faq</span><span class="badge keep">есть → сохраняем</span></div>
+        <div class="role">Существующий FAQ переносим как есть, дополняем вопросами по каждому направлению.</div>
+        <div class="kw"><span>возрастные ограничения</span><span>можно ли детям</span></div>
+      </div></div>
+
+      <div class="pg"><div class="idx">14</div><div class="body">
+        <div class="top"><h3>Контакты</h3><span class="url">/kontakty</span><span class="badge new">новая</span></div>
+        <div class="role">Адрес (Садовая 28-30к27), телефон, Telegram, карта, форма бронирования.</div>
+        <div class="kw"><span>мафия спб адрес</span><span>записаться на игру</span></div>
+      </div></div>
+
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label">Карта переадресаций · старое → новое</p>
+    <div class="stack">
+      <p>Ни один старый адрес не «умирает» — каждый ведёт на смысловой аналог со склейкой веса.</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Сейчас</th><th></th><th>Станет</th><th>Тип</th></tr></thead>
+          <tbody>
+            <tr><td class="mono u-old">/</td><td class="arrow">→</td><td class="mono u-new">/</td><td>без изменений</td></tr>
+            <tr><td class="mono u-old">/2</td><td class="arrow">→</td><td class="mono u-new">/vzroslaya-mafia</td><td>301 редирект</td></tr>
+            <tr><td class="mono u-old">/1</td><td class="arrow">→</td><td class="mono u-new">/den-rozhdeniya</td><td>301 редирект*</td></tr>
+            <tr><td class="mono u-old">/3</td><td class="arrow">→</td><td class="mono u-new">/korporativy-timbilding</td><td>301 редирект*</td></tr>
+            <tr><td class="mono u-old">/faq</td><td class="arrow">→</td><td class="mono u-new">/faq</td><td>сохраняем</td></tr>
+            <tr><td class="mono u-old">/policy</td><td class="arrow">→</td><td class="mono u-new">/policy</td><td>сохраняем</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--ink-mute);font-size:14px">* точное сопоставление /1 и /3 уточняется после снятия их текущего содержимого и позиций из Яндекс.Вебмастера.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label">Главная страница · первый экран</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Что видит гость за 3 секунды</h3>
+        <ul>
+          <li>Крупное фото или видео игры: тёмный зал, свет над столом, эмоции, момент падения стула</li>
+          <li>Заголовок «Мафия с падающими стульями в Санкт-Петербурге»</li>
+          <li>Короткое объяснение формата: дни рождения, детские праздники, компании, корпоративы</li>
+        </ul>
+        <div class="btns"><span>Забронировать игру</span><span>Узнать стоимость</span><span>Посмотреть видео</span></div>
+      </div>
+      <div class="card">
+        <h3>Атмосфера как приём</h3>
+        <ul>
+          <li>Темнота и луч света над игроками — интрига с первого экрана</li>
+          <li>Эффект неожиданного падения стула вынесен в герой</li>
+          <li>Ниже — блоки направлений, ведущие на отдельные SEO-страницы</li>
+          <li>Сквозная кнопка бронирования и живая галерея</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label">Как переходим · фазами, риск SEO сведён к нулю</p>
+    <div class="phases">
+      <div class="ph"><div class="num">1</div><div class="stack-sm">
+        <h3>Снимаем точку отсчёта</h3>
+        <p style="color:var(--ink-soft)">Выгружаю текущие URL, позиции и запросы из Яндекс.Вебмастера и Google Search Console. Фиксируем, что уже работает.</p>
+        <div class="risk-tag">риск: нулевой — ничего не меняем</div>
+      </div></div>
+      <div class="ph"><div class="num">2</div><div class="stack-sm">
+        <h3>Добавляем новые страницы</h3>
+        <p style="color:var(--ink-soft)">Публикуем 10+ новых SEO-страниц под направления. Старые страницы не трогаем вообще — это чистый прирост.</p>
+        <div class="risk-tag">риск: нулевой — только добавление</div>
+      </div></div>
+      <div class="ph"><div class="num">3</div><div class="stack-sm">
+        <h3>Улучшаем существующие + семантичные адреса</h3>
+        <p style="color:var(--ink-soft)">Переносим /1, /2, /3 на понятные URL с 301-редиректами, усиливаем тексты, обновляем дизайн главной.</p>
+        <div class="risk-tag">риск: контролируемый — вес переходит через 301</div>
+      </div></div>
+      <div class="ph"><div class="num">4</div><div class="stack-sm">
+        <h3>Переобход и мониторинг</h3>
+        <p style="color:var(--ink-soft)">Обновлённый sitemap.xml в оба поисковика, запрос на переобход, отслеживание позиций 4–8 недель с фиксацией любых просадок.</p>
+        <div class="risk-tag">риск: под наблюдением — реагируем сразу</div>
+      </div></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    Карта нового сайта <b>12mafia.ru</b> · подготовлено на основе анализа живого сайта · следующий шаг — согласовать структуру и старт
+  </footer>
+
+</div>
+
+</body>
+</html>
